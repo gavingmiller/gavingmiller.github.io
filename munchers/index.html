@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Privacy policy and help for families playing Munchers on iPhone and iPad.">
+  <title>Munchers — Privacy &amp; Support</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: light dark; --accent: light-dark(#135c46, #70f6b4); --rule: light-dark(#c8d1db, #444664) }
+    :root[data-theme="light"] { color-scheme: light }
+    :root[data-theme="dark"] { color-scheme: dark }
+    body { margin: 0; background: light-dark(#f8f9f6, #1a1a2e); color: light-dark(#192038, #f2f3fc);
+      font: 1.075rem/1.6 system-ui, sans-serif }
+    main { max-width: 40rem; margin: auto; padding: 1.5rem clamp(1.2rem, 5vw, 3rem) 3rem }
+    header, nav, footer, .brand { display: flex; align-items: center; flex-wrap: wrap; gap: .7rem }
+    header, footer { justify-content: space-between }
+    .brand { font: bold 1.3rem monospace; letter-spacing: .04em }
+    a { color: var(--accent); text-underline-offset: .2em; overflow-wrap: anywhere }
+    h1 { line-height: 1.08; letter-spacing: -.04em; font-size: clamp(2.25rem, 6vw, 3.5rem); margin: 1em 0 .4em }
+    h2 { margin: 0; letter-spacing: -.02em }
+    h3 { font-size: 1.05em; margin: 1.2em 0 .2em }
+    p { margin: .3em 0 1em }
+    section, footer { border-top: 1px solid var(--rule); margin-top: 2rem; padding-top: 1.4rem }
+    small, footer, nav { font-size: .92rem }
+    button { background: none; color: inherit; font: inherit; border: 1px solid var(--rule); border-radius: .4em; padding: .65em; cursor: pointer }
+    button[aria-pressed="true"] { color: var(--accent); border-color: currentColor; font-weight: bold }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <path fill="#44cc44" d="M0 0h32v32H0z"/>
+          <path d="M7 8h4v5H7zM21 8h4v5h-4zM10 21h12v3H10z"/>
+        </svg>
+        MUNCHERS
+      </div>
+      <nav><a href="#privacy">Privacy</a><a href="#support">Support</a></nav>
+    </header>
+    <h1>Privacy &amp; support</h1>
+    <p>Munchers is an offline math game for iPhone and iPad. You can play without an account or an internet connection.</p>
+    <section id="privacy">
+      <h2>Privacy policy</h2>
+      <small>Effective December 14, 2026</small>
+      <h3>What stays on this device</h3>
+      <p>The game saves your grade, control settings, earned coins and unlocked characters. It keeps a history of your last 10 games, including when you played, the topic, level, character, answers and lives lost. This lets you review mistakes and keep your rewards between games.</p>
+      <h3>What leaves the game?</h3>
+      <p>Munchers sends no gameplay or personal information to the developer or third parties. It doesn’t ask for a child’s name, email or location. There are no ads, analytics, tracking or real-money purchases.</p>
+      <h3>How to remove progress</h3>
+      <p>Deleting the app removes its saved data from this device, including coins and characters. Choose <strong>Delete App</strong>, not Offload App. Device backups may contain saved progress, depending on your Apple backup settings.</p>
+      <h3>About this website</h3>
+      <p>This page is separate from the game. GitHub Pages hosts it and may log your IP address for security. If you choose an appearance below, your browser saves that preference locally. This page has no analytics or advertising.</p>
+    </section>
+    <section id="support">
+      <h2>Support</h2>
+      <h3>How do I play?</h3>
+      <p>Choose a grade, topic and character. Move with the arrows and tap <strong>MUNCH</strong> on an answer that matches the prompt. Clear all matching answers to finish the level. Tap the house to pause or leave.</p>
+      <h3>Where are my coins?</h3>
+      <p>Coins go into your balance when you finish a game or confirm that you want to leave. Spend them on characters in the shop. Progress is local and doesn’t sync between devices.</p>
+      <h3>Questions or problems?</h3>
+      <p>Parents and guardians can find the developer, Gavin Miller, at <a href="https://github.com/gavingmiller">github.com/gavingmiller</a>. For help, describe the device, software version and what happened. Please don’t share a child’s personal information.</p>
+    </section>
+    <footer>
+      <span>Page appearance</span>
+      <div role="group" aria-label="Page appearance" hidden>
+        <button>System</button> <button>Light</button> <button>Dark</button>
+      </div>
+    </footer>
+  </main>
+  <script>
+    const group = document.querySelector('[role="group"]');
+    const key = 'munchers-appearance';
+    function apply(value) {
+      document.documentElement.dataset.theme = value;
+      for (const button of group.children) {
+        button.setAttribute('aria-pressed', button.textContent.toLowerCase() === value);
+      }
+    }
+    let saved;
+    try { saved = localStorage.getItem(key); } catch {}
+    apply(['light', 'dark'].includes(saved) ? saved : 'system');
+    group.hidden = false;
+    group.addEventListener('click', event => {
+      if (event.target.tagName !== 'BUTTON') return;
+      const value = event.target.textContent.toLowerCase();
+      apply(value);
+      try { localStorage.setItem(key, value); } catch {}
+    });
+  </script>
+</body>
+</html>
